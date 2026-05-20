@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="註冊頂尖的 Apex Academy 線上課程，啟動您的科技生涯。專業的師資、實作專案與終身學習社群。">
+  <title>Apex Academy | 線上課程報名系統</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons for modern UI aesthetics -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Vanilla CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Elegant background blur elements for modern layout -->
+  <div class="blur-glow glow-1"></div>
+  <div class="blur-glow glow-2"></div>
+
+  <!-- Header Section with Brand and Dark Mode Switcher -->
+  <header class="main-header">
+    <div class="container header-container">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <span class="logo-text">APEX<span>ACADEMY</span></span>
+      </div>
+      
+      <!-- Theme Switcher Switch Button -->
+      <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="切換深淺色主題" title="切換深淺色主題">
+        <i class="fa-solid fa-moon moon-icon"></i>
+        <i class="fa-solid fa-sun sun-icon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container Grid -->
+  <main class="container main-content">
+    <div class="split-layout">
+      
+      <!-- Left Column: Branding / Info Card (Desktop Only features, stackable on tablet/mobile) -->
+      <section class="info-card">
+        <div class="info-badge">
+          <span class="pulse-dot"></span>
+          2026 夏季熱烈報名中
+        </div>
+        <h1 class="info-title">翻轉未來<br>掌握科技黃金技能</h1>
+        <p class="info-description">
+          Apex Academy 提供全方位的業界接軌課程。我們以實作專案導向為核心，由一線技術專家親自指導，帶您從零建構系統性思維，打造進入頂尖科技企業的黃金履歷。
+        </p>
+
+        <!-- Dynamic statistics metrics -->
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-number">98%</span>
+            <span class="stat-label">學員就業滿意度</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">50,000+</span>
+            <span class="stat-label">全球結業學生</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">4.9★</span>
+            <span class="stat-label">學員口碑好評</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">1對1</span>
+            <span class="stat-label">助教專屬輔導</span>
+          </div>
+        </div>
+
+        <!-- Dynamic value propositions -->
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="feature-text"><strong>終身學習權益</strong>：一次報名，終身觀看與技術更新</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="feature-text"><strong>實戰企業專案</strong>：累積 4 個以上能放入履歷的真實專案</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="feature-text"><strong>企業媒合機會</strong>：結業享頂尖外商及本土科技公司優先推薦</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Registration Card -->
+      <section class="form-card-wrapper">
+        <div class="form-card">
+          <div class="form-header">
+            <h2 class="form-title">線上課程報名表單</h2>
+            <p class="form-subtitle">填寫以下資料，開啟您的精彩學習旅程</p>
+          </div>
+
+          <form id="registrationForm" novalidate autocomplete="on">
+            
+            <!-- Section 1: Basic Personal Info -->
+            <div class="form-section">
+              <h3 class="section-divider">
+                <span class="number-badge">1</span>
+                <span>基本資料</span>
+              </h3>
+              
+              <!-- Name Input Field -->
+              <div class="form-group" id="nameGroup">
+                <label for="fullName">姓名 <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-regular fa-user field-icon"></i>
+                  <input type="text" id="fullName" name="fullName" placeholder="請輸入您的真實姓名" required>
+                  <i class="fa-solid fa-circle-exclamation status-icon error-icon"></i>
+                  <i class="fa-solid fa-circle-check status-icon success-icon"></i>
+                </div>
+                <div class="error-msg" id="nameError">姓名為必填欄位</div>
+              </div>
+
+              <!-- Email Input Field -->
+              <div class="form-group" id="emailGroup">
+                <label for="emailAddress">電子郵件信箱 <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-regular fa-envelope field-icon"></i>
+                  <input type="email" id="emailAddress" name="emailAddress" placeholder="example@email.com" required>
+                  <i class="fa-solid fa-circle-exclamation status-icon error-icon"></i>
+                  <i class="fa-solid fa-circle-check status-icon success-icon"></i>
+                </div>
+                <div class="error-msg" id="emailError">請輸入正確格式的 Email</div>
+              </div>
+
+              <!-- Phone Input Field -->
+              <div class="form-group" id="phoneGroup">
+                <label for="phoneNumber">聯絡電話 <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-phone field-icon"></i>
+                  <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="例如：0912345678" required>
+                  <i class="fa-solid fa-circle-exclamation status-icon error-icon"></i>
+                  <i class="fa-solid fa-circle-check status-icon success-icon"></i>
+                </div>
+                <div class="error-msg" id="phoneError">請輸入正確的台灣手機號碼 (10碼，例如 0912345678)</div>
+              </div>
+
+              <!-- Gender Radio buttons (Advanced elements) -->
+              <div class="form-group">
+                <label>性別 <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="custom-radio">
+                    <input type="radio" name="gender" value="男" checked>
+                    <span class="radio-checkmark"></span>
+                    <span class="radio-label">男性</span>
+                  </label>
+                  <label class="custom-radio">
+                    <input type="radio" name="gender" value="女">
+                    <span class="radio-checkmark"></span>
+                    <span class="radio-label">女性</span>
+                  </label>
+                  <label class="custom-radio">
+                    <input type="radio" name="gender" value="其他">
+                    <span class="radio-checkmark"></span>
+                    <span class="radio-label">多元性別</span>
+                  </label>
+                  <label class="custom-radio">
+                    <input type="radio" name="gender" value="不便透露">
+                    <span class="radio-checkmark"></span>
+                    <span class="radio-label">不便透露</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Course Preferences -->
+            <div class="form-section">
+              <h3 class="section-divider">
+                <span class="number-badge">2</span>
+                <span>課程選擇 & 偏好</span>
+              </h3>
+
+              <!-- Course Dropdown Select -->
+              <div class="form-group">
+                <label for="selectCourse">選擇想報名的課程 <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-book-open field-icon"></i>
+                  <select id="selectCourse" name="selectCourse" required>
+                    <option value="" disabled selected>請選擇一門主流科技課程</option>
+                    <option value="Full-Stack Web Development">🌐 Full-Stack 前後端全端開發實戰班 (24週)</option>
+                    <option value="AI & Machine Learning Masterclass">🤖 AI 與機器學習實務大師班 (18週)</option>
+                    <option value="UI/UX Design Masterclass">🎨 UI/UX 數位產品設計認證班 (16週)</option>
+                    <option value="Cloud Architecture & DevOps">☁️ 雲端架構與 DevOps 自動化實踐班 (14週)</option>
+                    <option value="Cyber Security Essentials">🛡️ 資訊安全防禦與道德駭客先修班 (12週)</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down select-arrow-icon"></i>
+                </div>
+              </div>
+
+              <!-- Target Field Checkboxes (Advanced elements) -->
+              <div class="form-group">
+                <label>您最感興趣的學習領域 (可複選)</label>
+                <div class="checkbox-grid">
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="interests" value="前端開發 (React / Vue / CSS)">
+                    <span class="checkbox-checkmark"></span>
+                    <span class="checkbox-label">前端開發</span>
+                  </label>
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="interests" value="後端架構 (Node.js / Python / SQL)">
+                    <span class="checkbox-checkmark"></span>
+                    <span class="checkbox-label">後端架構</span>
+                  </label>
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="interests" value="人工智慧 (LLM / Python / PyTorch)">
+                    <span class="checkbox-checkmark"></span>
+                    <span class="checkbox-label">人工智慧 & ML</span>
+                  </label>
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="interests" value="UI/UX 設計 (Figma / 用戶研究)">
+                    <span class="checkbox-checkmark"></span>
+                    <span class="checkbox-label">UI/UX 設計</span>
+                  </label>
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="interests" value="雲端與運維 (Docker / AWS / K8s)">
+                    <span class="checkbox-checkmark"></span>
+                    <span class="checkbox-label">雲端與運維</span>
+                  </label>
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="interests" value="行銷與資料分析 (Google Analytics / Python)">
+                    <span class="checkbox-checkmark"></span>
+                    <span class="checkbox-label">資料分析</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Expected Start Date (Advanced date element) -->
+              <div class="form-group">
+                <label for="startDate">期望開課日期 <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-regular fa-calendar field-icon"></i>
+                  <input type="date" id="startDate" name="startDate" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 3: Safety & Attachments -->
+            <div class="form-section">
+              <h3 class="section-divider">
+                <span class="number-badge">3</span>
+                <span>帳號設定 & 上傳</span>
+              </h3>
+
+              <!-- Password Input Field -->
+              <div class="form-group" id="passwordGroup">
+                <label for="password">設定登入密碼 <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-lock field-icon"></i>
+                  <input type="password" id="password" name="password" placeholder="請設定 8 位數以上之密碼" required>
+                  <button type="button" class="password-toggle" id="passwordToggle" aria-label="切換密碼顯示狀態">
+                    <i class="fa-regular fa-eye-slash"></i>
+                  </button>
+                  <i class="fa-solid fa-circle-exclamation status-icon error-icon" style="right: 42px;"></i>
+                  <i class="fa-solid fa-circle-check status-icon success-icon" style="right: 42px;"></i>
+                </div>
+                <!-- Strength visual bar gauge -->
+                <div class="password-strength-container">
+                  <div class="strength-bar-bg">
+                    <div class="strength-bar" id="strengthBar"></div>
+                  </div>
+                  <div class="strength-text" id="strengthText">密碼強度：尚未輸入</div>
+                </div>
+                <div class="error-msg" id="passwordError">密碼長度必須至少為 8 個字元</div>
+              </div>
+
+              <!-- Premium File Upload Drag and Drop Zone (Advanced file upload) -->
+              <div class="form-group">
+                <label>上傳個人履歷或備審資料 (PDF/Word/圖片，限制 5MB)</label>
+                <div class="file-upload-zone" id="fileUploadZone">
+                  <input type="file" id="fileInput" name="resumeFile" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" class="hidden-file-input">
+                  <div class="upload-icon">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                  </div>
+                  <div class="upload-text">
+                    <strong>點擊上傳</strong> 或將檔案拖放到此處
+                  </div>
+                  <div class="upload-subtext">支援 PDF, Word 檔或圖片 (最大 5MB)</div>
+                  <!-- Selected file UI display -->
+                  <div class="selected-file-info" id="selectedFileInfo">
+                    <i class="fa-regular fa-file-pdf file-type-icon" id="fileTypeIcon"></i>
+                    <span class="file-name" id="fileNameText">resume.pdf</span>
+                    <span class="file-size" id="fileSizeText">(1.2 MB)</span>
+                    <button type="button" class="remove-file-btn" id="removeFileBtn" title="移除此檔案">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notes/Textarea Input Field (Advanced text area) -->
+              <div class="form-group">
+                <label for="notes">備註 / 學習動機 (選填)</label>
+                <div class="input-wrapper">
+                  <i class="fa-regular fa-comment-dots textarea-icon"></i>
+                  <textarea id="notes" name="notes" rows="4" placeholder="請告訴我們您的相關背景背景或期望的學習收穫..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Agreement Statement -->
+            <div class="form-group agreement-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                <span class="checkbox-checkmark"></span>
+                <span class="checkbox-label privacy-label">
+                  我已閱讀並同意 <a href="#" class="inline-link" onclick="event.preventDefault()">服務條款</a> 與 <a href="#" class="inline-link" onclick="event.preventDefault()">隱私權保護政策</a>
+                </span>
+              </label>
+              <div class="error-msg" id="termsError">您必須同意條款才能送出表單</div>
+            </div>
+
+            <!-- Submit Button with stunning gradient and micro-animations -->
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <span>立即送出報名表單</span>
+              <i class="fa-solid fa-paper-plane submit-arrow-icon"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <p>&copy; 2026 Apex Academy 頂尖科技學院. All Rights Reserved. 版權所有 翻印必究</p>
+    </div>
+  </footer>
+
+  <!-- Beautiful, Custom Animated Success Modal (Premium Modal design) -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="modalCloseX" title="關閉">&times;</button>
+      
+      <div class="success-checkmark-wrapper">
+        <div class="success-checkmark">
+          <div class="check-icon">
+            <span class="icon-line line-tip"></span>
+            <span class="icon-line line-long"></span>
+            <div class="icon-circle"></div>
+            <div class="icon-fix"></div>
+          </div>
+        </div>
+      </div>
+      
+      <h2 class="modal-title">恭喜您！報名成功</h2>
+      <p class="modal-subtitle">我們已收到您的課程報名申請，專屬技術顧問將在 24 小時內與您聯繫。</p>
+      
+      <!-- Receipt receipt layout displaying registration summaries -->
+      <div class="receipt-container">
+        <h4 class="receipt-title">報名資訊摘要</h4>
+        
+        <div class="receipt-row">
+          <span class="receipt-label">學員姓名</span>
+          <span class="receipt-value" id="summaryName">王小明</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-label">電子信箱</span>
+          <span class="receipt-value" id="summaryEmail">xiaoming@example.com</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-label">聯絡電話</span>
+          <span class="receipt-value" id="summaryPhone">0912-345-678</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-label">性別</span>
+          <span class="receipt-value" id="summaryGender">男性</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-label">報名課程</span>
+          <span class="receipt-value highlight-course" id="summaryCourse">前後端全端開發實戰班</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-label">期望開課</span>
+          <span class="receipt-value" id="summaryStartDate">2026-07-01</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-label">感興趣領域</span>
+          <span class="receipt-value" id="summaryInterests">前端開發、後端架構</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-label">履歷檔案</span>
+          <span class="receipt-value" id="summaryFileName">已上傳 (resume.pdf)</span>
+        </div>
+      </div>
+      
+      <button class="modal-action-btn" id="modalCloseBtn">
+        <i class="fa-solid fa-rocket"></i> 進入我的學習控制台
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript script loading -->
+  <script src="script.js"></script>
+</body>
+</html>
